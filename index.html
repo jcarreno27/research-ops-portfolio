@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research ops tools | Jeremy Strawn-Carreno</title>
+<meta name="description" content="Tools Jeremy Strawn-Carreno built for research teams: a survey wording review, an interactive sample proposal and an open-source kit of AI agents for buying sample.">
+<style>
+:root{--ink:#14232b;--ink-2:#55656d;--line:#dbe2e5;--soft:#f4f7f6;--deep:#0f3b3a;--accent:#1d7a6e;--accent-2:#e2f1ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+header{background:var(--soft);border-bottom:1px solid var(--line)}
+header .wrap{padding:56px 0 44px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 14px}
+.lede{font-size:18px;color:var(--ink-2);max-width:680px;margin:0}
+main .wrap{padding:44px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;color:inherit;background:#fff;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--accent);box-shadow:0 4px 18px rgba(15,59,58,.08)}
+.kind{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.8px;text-transform:uppercase}
+.card h2{font-size:21px;margin:6px 0 8px;letter-spacing:-.3px}
+.card p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px}
+.card ul{margin:0 0 16px;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+.card li{margin:3px 0}
+.go{margin-top:auto;font-weight:700;font-size:15px;color:var(--accent)}
+.why{margin-top:34px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+.why h3{margin:0 0 6px;font-size:16px}
+.why p{margin:0;color:var(--ink-2);font-size:15.5px}
+footer{padding:28px 0 44px;color:var(--ink-2);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Jeremy Strawn-Carreno · Research operations and enablement</p>
+    <h1>Tools I've built to make research easier to buy, check and run</h1>
+    <p class="lede">I started in full-service research and spent 14 years on the supply side of market research. These are working tools, built for the people who scope, field and review studies.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="cards">
+      <a class="card" href="/read-it-out-loud/">
+        <span class="kind">Survey QA</span>
+        <h2>Read It Out Loud</h2>
+        <p>A pre-field wording review. Paste or import a questionnaire, listen to each question and hand back notes.</p>
+        <ul><li>Flags long, formal, leading or double-barreled wording</li><li>Keeps programming notes out of speech</li><li>Runs in your browser, with no uploads or tracking</li></ul>
+        <span class="go">Open the tool →</span>
+      </a>
+      <a class="card" href="/sample-proposal/">
+        <span class="kind">Scoping and pricing</span>
+        <h2>Interactive sample proposal</h2>
+        <p>A fictional three-market, three-audience study, scoped as a live proposal instead of a static PDF quote.</p>
+        <ul><li>Live pricing, feasibility risk and timeline</li><li>Screener draft with the reason for each question</li><li>Assumptions, risks and an approval step</li></ul>
+        <span class="go">Open the proposal →</span>
+      </a>
+      <a class="card" href="https://github.com/jcarreno27/sample-buyers-toolkit">
+        <span class="kind">Open source · AI agents</span>
+        <h2>Sample Buyer's Toolkit</h2>
+        <p>Seven AI agents that walk research buyers through sampling, from brief to fielding. Works in any LLM.</p>
+        <ul><li>Feasibility risk, bid comparison and screener review</li><li>Incentive advisor and in-field risk monitoring</li><li>Templates, a worked example and privacy guidance</li></ul>
+        <span class="go">View on GitHub →</span>
+      </a>
+    </div>
+    <div class="why">
+      <div><h3>Why these exist</h3><p>Most research problems show up before fieldwork: a screener that lets the wrong people in, a quote nobody can compare, wording that reads fine and sounds wrong. Each tool catches one of those early.</p></div>
+      <div><h3>How they're built</h3><p>Plain HTML and prompts, built with Claude Code and deployed on Vercel. No accounts and no tracking. Anything shown as client work is fictional.</p></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">Jeremy Strawn-Carreno · Los Angeles, CA · <a href="https://github.com/jcarreno27">GitHub</a></div></footer>
+</body>
+</html>

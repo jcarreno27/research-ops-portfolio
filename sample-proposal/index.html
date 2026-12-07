@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample proposal: Paycheck to Plan study | Jeremy Strawn-Carreno</title>
+<meta name="description" content="A fictional, interactive sample proposal for a multi-market quantitative study. Client, supplier, prices and panel figures are invented.">
+<style>
+:root{
+  --ink:#14232b; --ink-2:#55656d; --line:#dbe2e5; --soft:#f4f7f6; --panel:#fff;
+  --deep:#0f3b3a; --accent:#1d7a6e; --accent-2:#e2f1ee; --warm:#b4621b; --warm-soft:#fbefe2;
+  --low:#1d7a6e; --med:#b4621b; --high:#b3362b; --high-soft:#f9e5e2;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Sample banner */
+.sample-bar{background:var(--warm-soft);color:#6d3a0c;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid #f0d9bd}
+.sample-bar b{font-weight:700}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px;text-decoration:none;color:var(--ink)}
+.mark svg{flex:none}
+.mark small{display:block;font-weight:500;color:var(--ink-2);font-size:12px;letter-spacing:0}
+nav.links{display:flex;gap:22px;overflow-x:auto}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;white-space:nowrap}
+nav.links a:hover{color:var(--ink)}
+@media(max-width:860px){nav.links{display:none}}
+
+/* Hero */
+.hero{background:var(--soft)}
+.hero .wrap{padding:44px 0 36px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 14px;max-width:860px}
+h1 span{color:var(--accent)}
+.intro{max-width:720px;color:var(--ink-2);margin:0 0 18px;font-size:17px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+.facts{background:var(--deep);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.fact{padding:16px 18px;border-left:1px solid rgba(255,255,255,.14)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact span{display:block;font-size:12px;color:#b9d3cf}
+.fact b{font-size:17px}
+@media(max-width:860px){.facts .wrap{grid-template-columns:repeat(2,1fr)}.fact{border-left:0;padding-left:0}}
+
+/* Sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.tint{background:var(--soft)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:26px}
+.sec-head h2{font-size:30px;letter-spacing:-.6px;margin:0;line-height:1.15}
+.sec-head p{color:var(--ink-2);margin:0}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr}}
+
+/* Buttons */
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:transparent;color:var(--ink-2)}
+
+/* Controls */
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:4px;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:6px;font-size:14px;color:var(--ink-2);font-weight:600}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:20px 0 22px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.control .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:8px 6px;font-size:13px;color:var(--ink-2);font-weight:600;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent-2);color:var(--deep)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.check input{accent-color:var(--accent);width:17px;height:17px;margin-top:2px}
+.hint{font-size:12.5px;color:var(--ink-2);margin:8px 0 0}
+@media(max-width:960px){.controls{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.controls{grid-template-columns:1fr}}
+
+/* Totals */
+.totals{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.totals div{padding:16px 18px;border-left:1px solid var(--line)}
+.totals div:first-child{border-left:0;padding-left:0}
+.totals span{display:block;font-size:13px;color:var(--ink-2)}
+.totals b{font-size:28px;letter-spacing:-.5px}
+.totals small{display:block;font-size:12px;color:var(--ink-2)}
+@media(max-width:760px){.totals{grid-template-columns:1fr 1fr}.totals div{border-left:0;padding-left:0}}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}
+tr.group td{background:#fbfcfc;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);padding:9px 14px}
+tr.zero td{color:#9aa6ab}
+.aud{font-weight:600}
+.aud small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.stepper button{width:32px;height:34px;border:0;background:#fff;color:var(--ink-2);font-size:17px}
+.stepper button:hover{background:var(--soft)}
+.stepper input{width:58px;height:34px;border:0;border-inline:1px solid var(--line);text-align:center;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.maxbtn{border:0;background:none;color:var(--accent);font-size:13px;font-weight:600;margin-left:6px;padding:6px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+.badge.low{background:var(--accent-2);color:var(--low)}
+.badge.med{background:var(--warm-soft);color:var(--med)}
+.badge.high{background:var(--high-soft);color:var(--high)}
+.badge.none{background:#eef1f2;color:#8a979c}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink-2);margin-left:6px;font-weight:600}
+
+.fees{margin-top:16px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.fee-list{border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
+.fee-list .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.fee-list .row:last-child{border-bottom:0;font-weight:700;font-size:17px}
+.fee-list .row span:last-child{font-variant-numeric:tabular-nums}
+.levers{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:var(--soft);font-size:14px}
+.levers h3{font-size:15px;margin:0 0 8px}
+.levers ul{margin:0;padding-left:18px}
+.levers li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.status{font-size:13px;color:var(--accent);min-height:18px}
+@media(max-width:860px){.fees{grid-template-columns:1fr}}
+
+.warnbox{margin-top:14px;padding:12px 16px;border-radius:8px;background:var(--high-soft);color:#7d2219;font-size:14px;display:none}
+.warnbox.show{display:block}
+
+/* Cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card .kicker{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{margin:5px 0;font-size:15px}
+.card p{margin:8px 0 0;font-size:15px;color:var(--ink-2)}
+.note{border-left:3px solid var(--accent);background:#fff;padding:14px 18px;border-radius:0 8px 8px 0;margin-top:18px;font-size:15px}
+.note b{color:var(--ink)}
+
+/* Screener */
+.qs{counter-reset:q}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.q-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q-id{font-size:12px;font-weight:700;color:var(--ink-2)}
+.q-why{font-size:12px;color:var(--accent);font-weight:600}
+.q p{margin:6px 0 8px;font-weight:600}
+.q ol{margin:0;padding-left:22px;font-size:14.5px;color:var(--ink-2)}
+.q li.term{color:var(--high)}
+.q li.term::after{content:" → terminate";font-size:12px;font-weight:700}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border-top:3px solid var(--accent);padding-top:12px}
+.step b{display:block;font-size:12px;color:var(--accent);letter-spacing:.8px}
+.step h3{margin:4px 0;font-size:17px}
+.step p{margin:0;font-size:14.5px;color:var(--ink-2)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+
+/* Timeline */
+.tl{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff}
+.tl-row{display:grid;grid-template-columns:170px 1fr 90px;gap:12px;align-items:center;margin:9px 0}
+.tl-row span.l{font-size:14px;font-weight:600}
+.tl-row span.d{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:22px;background:var(--soft);border-radius:5px}
+.bar{position:absolute;top:0;height:22px;border-radius:5px;background:var(--accent);transition:left .25s,width .25s}
+.bar.soft{background:#8cc4bb}
+.bar.data{background:var(--deep)}
+.tl-scale{display:grid;grid-template-columns:170px 1fr 90px;gap:12px;font-size:11.5px;color:var(--ink-2)}
+.tl-scale div.s{display:flex;justify-content:space-between}
+@media(max-width:640px){.tl-row,.tl-scale{grid-template-columns:110px 1fr 60px}}
+
+/* Risks table */
+.risk td{vertical-align:top;font-size:14.5px}
+.risk table{min-width:640px}
+
+/* Footer */
+footer{padding:36px 0 48px;color:var(--ink-2);font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+footer h3{color:var(--ink);font-size:15px;margin:0 0 6px}
+footer ul{margin:0;padding-left:18px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:7px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+
+/* Print */
+@media print{
+  header.top,.hero-ctas,.controls,.actions,.stepper button,.maxbtn,.tabs,nav,.toast{display:none!important}
+  .sample-bar{background:none;border:1px solid #999}
+  section{padding:18px 0;break-inside:avoid-page}
+  .facts{background:none;color:#000;border:1px solid #999}
+  .fact span{color:#333}
+  .stepper{border:0}.stepper input{border:0;width:auto}
+  .tbl-wrap{overflow:visible;border:0}
+  table{min-width:0}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+
+<div class="sample-bar" role="note"><b>Portfolio sample.</b> The client, supplier, prices, panel counts and contacts on this page are fictional and made up for illustration.</div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="#top" aria-label="Kestrel Field Co., fictional supplier">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0f3b3a"/><path d="M7 20 L15 9 L23 20" stroke="#8cc4bb" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="21" r="2.2" fill="#fff"/></svg>
+      <span>Kestrel Field Co.<small>Fictional supplier</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#estimate">Estimate</a><a href="#audience">Audience</a><a href="#screener">Screener</a><a href="#quality">Quality</a><a href="#timeline">Timeline</a><a href="#risks">Risks</a><a href="#next">Next steps</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Prepared for Harbor &amp; Pine Insights · Estimate v2 · Fictional</p>
+    <h1>Paycheck to Plan: <span>how hourly workers, gig workers and small-business owners manage money</span></h1>
+    <p class="intro">A quantitative study across the US, Canada and Mexico. Three audiences, two pricing options, and a custom builder. Change anything below and every number on the page updates, including field time and risk.</p>
+    <div class="hero-ctas">
+      <a class="btn primary" href="#estimate">Build the estimate</a>
+      <a class="btn" href="#risks">See the risks first</a>
+    </div>
+  </div>
+</div>
+
+<div class="facts" aria-live="polite">
+  <div class="wrap">
+    <div class="fact"><span>Completes</span><b id="f-n">0</b></div>
+    <div class="fact"><span>Markets</span><b id="f-mk">0</b></div>
+    <div class="fact"><span>Survey length</span><b id="f-loi">15 min</b></div>
+    <div class="fact"><span>Estimated field time</span><b id="f-days">0</b></div>
+    <div class="fact"><span>Overall feasibility risk</span><b id="f-risk">Low</b></div>
+  </div>
+</div>
+
+<!-- ESTIMATE -->
+<section id="estimate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Estimate</p><h2>Sample and pricing</h2></div>
+      <p>Pick an option, or switch to Custom and set your own counts. Prices are per complete, in USD, and include respondent incentives.</p>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Pricing option">
+      <button type="button" data-opt="rec" aria-pressed="true">Option 1 · Recommended</button>
+      <button type="button" data-opt="lean" aria-pressed="false">Option 2 · US only</button>
+      <button type="button" data-opt="custom" aria-pressed="false">Custom</button>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <span class="lbl" id="loi-l">Survey length</span>
+        <div class="seg" role="group" aria-labelledby="loi-l">
+          <button type="button" data-loi="10" aria-pressed="false">10 min</button>
+          <button type="button" data-loi="15" aria-pressed="true">15 min</button>
+          <button type="button" data-loi="20" aria-pressed="false">20 min</button>
+        </div>
+        <p class="hint">Longer surveys raise CPI and drop-off.</p>
+      </div>
+      <div class="control">
+        <span class="lbl" id="ir-l">Screener vs. our assumption</span>
+        <div class="seg" role="group" aria-labelledby="ir-l">
+          <button type="button" data-ir="0" aria-pressed="true">As assumed</button>
+          <button type="button" data-ir="1" aria-pressed="false">Tighter</button>
+          <button type="button" data-ir="2" aria-pressed="false">Much tighter</button>
+        </div>
+        <p class="hint">Tighter screeners lower incidence, raise CPI and cut max feasible.</p>
+      </div>
+      <div class="control">
+        <span class="lbl">Services</span>
+        <label class="check"><input type="checkbox" id="svc-prog" checked> Programming and hosting</label>
+        <label class="check"><input type="checkbox" id="svc-tr" checked> Translation (Spanish, French)</label>
+      </div>
+      <div class="control">
+        <span class="lbl">Languages</span>
+        <label class="check"><input type="checkbox" id="lang-us-es" checked> Offer Spanish in the US</label>
+        <p class="hint">Hourly and gig audiences skew bilingual. Skipping Spanish in the US leaves people out.</p>
+      </div>
+    </div>
+
+    <div class="totals" aria-live="polite">
+      <div><span>Total completes</span><b id="t-n">0</b></div>
+      <div><span>Markets</span><b id="t-mk">0</b></div>
+      <div><span>Blended CPI</span><b id="t-cpi">$0</b></div>
+      <div><span>Estimated total</span><b id="t-total">$0</b><small>USD, incl. incentives and selected services</small></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption class="sr">Sample plan by market and audience</caption>
+        <thead><tr>
+          <th scope="col">Market · audience</th><th scope="col" class="num">Max feasible</th><th scope="col" class="num">CPI</th><th scope="col">Your n</th><th scope="col">Feasibility</th><th scope="col" class="num">Line total</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="warnbox" id="warn" role="status"></div>
+
+    <div class="fees">
+      <div class="fee-list" id="fees" aria-live="polite"></div>
+      <div class="levers">
+        <h3>What moves this price</h3>
+        <ul id="levers"></ul>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="button" id="copy">Copy estimate</button>
+      <button class="btn" type="button" id="csv">Download CSV</button>
+      <button class="btn" type="button" id="print">Print / save PDF</button>
+      <button class="btn ghost" type="button" id="reset">Reset to Option 1</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Audience</p><h2>Who qualifies, and how we expect the mix to land</h2></div>
+      <p>Everyone is 18+, lives in the market, and passes the same quality checks. Each audience has its own hard requirements and soft quotas.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="kicker">Audience A</div>
+        <h3>Hourly frontline workers</h3>
+        <ul>
+          <li>Paid by the hour, 20+ hours a week</li>
+          <li>Retail, warehouse, food service, hospitality or healthcare support</li>
+          <li>Not self-employed as their main income</li>
+        </ul>
+        <p><b>Soft quotas:</b> balance on age and region; light quota on industry so retail doesn't dominate.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Audience B</div>
+        <h3>Gig workers</h3>
+        <ul>
+          <li>Earned money through an app-based gig platform in the past 3 months</li>
+          <li>Averages 10+ gig hours a week</li>
+          <li>Rideshare, delivery, task or freelance marketplace</li>
+        </ul>
+        <p><b>Watch for:</b> people who tried one gig once. The hours and recency questions do the work here.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Audience C</div>
+        <h3>Small-business owners</h3>
+        <ul>
+          <li>Owner or co-owner of a business with 1 to 49 employees</li>
+          <li>Makes or shares decisions on business banking and payments</li>
+          <li>Business is at least 12 months old</li>
+        </ul>
+        <p><b>Hardest of the three.</b> It sets the field timeline in every market.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>How we got to our incidence assumptions.</b> Hourly workers are common in general population panels, so we assume about 45%. Gig workers drop to about 20% once we require recent, regular hours. Small-business owners with banking say land near 12%, which is why their CPI is the highest. If your final screener adds requirements, use "Tighter" above to see the effect before we re-quote.
+    </div>
+  </div>
+</section>
+
+<!-- SCREENER -->
+<section id="screener">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Screener</p><h2>Suggested screener, with the reason for each question</h2></div>
+      <p>A starting draft for your team. The goal is to qualify the right people without telling anyone what the "right" answer is.</p>
+    </div>
+    <div class="qs">
+      <div class="q"><div class="q-top"><span class="q-id">S1 · All audiences</span><span class="q-why">Why: hides the target among plausible options</span></div>
+        <p>Which of these describe how you earned money in the past 3 months? Select all that apply.</p>
+        <ol><li>Paid by the hour at a job</li><li>Salaried job</li><li>App-based gig work (rides, delivery, tasks or freelance)</li><li>Owned or co-owned a business</li><li>Retired or not working</li></ol>
+      </div>
+      <div class="q"><div class="q-top"><span class="q-id">S2 · Gig workers</span><span class="q-why">Why: separates regulars from one-time tryers</span></div>
+        <p>In a typical week, about how many hours do you spend on app-based gig work?</p>
+        <ol><li class="term">Less than 5</li><li class="term">5 to 9</li><li>10 to 19</li><li>20 to 29</li><li>30 or more</li></ol>
+      </div>
+      <div class="q"><div class="q-top"><span class="q-id">S3 · Small-business owners</span><span class="q-why">Why: confirms size before the banking question</span></div>
+        <p>Including yourself, how many people work at your business?</p>
+        <ol><li>1 (just me)</li><li>2 to 9</li><li>10 to 49</li><li class="term">50 or more</li><li class="term">Not sure</li></ol>
+      </div>
+      <div class="q"><div class="q-top"><span class="q-id">S4 · Small-business owners</span><span class="q-why">Why: knowledge check that a real owner answers easily</span></div>
+        <p>Which of these does your business use to accept payments? Select all that apply.</p>
+        <ol><li>Card reader or point-of-sale system</li><li>Online checkout or invoices</li><li>Cash or check</li><li>Peer-to-peer payment apps</li><li class="term">None of these (red herring for an operating business)</li></ol>
+      </div>
+    </div>
+    <div class="note"><b>Language tip.</b> In Mexico, "small business" reads better as "negocio propio" or "PyME" than a literal translation. In Quebec, plan French for everyone, not just as an option.</div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Quality</p><h2>Checks before, during and after the survey</h2></div>
+      <p>No single check stops every bad respondent, so we layer them. You get a removal log with every delivery.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01 · BEFORE ENTRY</b><h3>Know who's coming in</h3><p>Profiled panelists only, device fingerprinting, duplicate and geo checks.</p></div>
+      <div class="step"><b>02 · SCREENER</b><h3>Test the claim</h3><p>Hidden-target questions, consistency checks and a knowledge question per audience.</p></div>
+      <div class="step"><b>03 · IN SURVEY</b><h3>Watch the answers</h3><p>Speeding, straightlining, attention checks and open-end review, including for AI-written text.</p></div>
+      <div class="step"><b>04 · AFTER FIELD</b><h3>Show our work</h3><p>Removal log by reason, replacements at no cost, and reconciliation within 2 business days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Timeline</p><h2>From approval to data</h2></div>
+      <p>Business days after you approve the questionnaire. This updates with your sample plan and screener choice.</p>
+    </div>
+    <div class="tl" id="tl" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section id="risks" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Assumptions and risks</p><h2>What this estimate depends on</h2></div>
+      <p>If any of these change, the price or timing can change. Better to see them now than in field.</p>
+    </div>
+    <div class="grid2" style="margin-bottom:22px">
+      <div class="card"><div class="kicker">Assumptions</div>
+        <ul>
+          <li>Survey length as selected above, mobile friendly, 2 open-ends at most</li>
+          <li>Incidence as described in Audience, with no extra quotas beyond those listed</li>
+          <li>Questionnaire final before programming starts</li>
+          <li>One soft launch at 10% of sample, with a data check before full launch</li>
+          <li>Prices valid for 30 days</li>
+        </ul>
+      </div>
+      <div class="card"><div class="kicker">How we'll handle shortfalls</div>
+        <ul>
+          <li>If a cell can't fill, we tell you early with a real count. If we can do 60 of 100, we'll say 60.</li>
+          <li>You only pay for completes we deliver</li>
+          <li>Any CPI change needs your approval before it applies</li>
+          <li>If this isn't a fit, we'll tell you and suggest who might be</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tbl-wrap risk">
+      <table>
+        <caption class="sr">Risks and mitigations</caption>
+        <thead><tr><th scope="col">Risk</th><th scope="col">Likelihood</th><th scope="col">What we'd do</th></tr></thead>
+        <tbody>
+          <tr><td>Small-business owners in Canada fill slowly</td><td><span class="badge med">Medium</span></td><td>Open Canada first, add a partner panel by day 4 if under 40% of target</td></tr>
+          <tr><td>Gig worker claims inflated by people chasing incentives</td><td><span class="badge med">Medium</span></td><td>Hours and recency questions, plus a platform-type follow-up checked against S1</td></tr>
+          <tr><td>Survey runs longer than quoted after programming</td><td><span class="badge low">Low</span></td><td>Time the soft launch. If median length is 20% over, we flag it before full launch</td></tr>
+          <tr><td>Spanish version reads too formal for hourly workers</td><td><span class="badge low">Low</span></td><td>Native review in plain, everyday Spanish, separately for Mexico and the US</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section id="next">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Next steps</p><h2>How we get started</h2></div>
+      <p>Approving an option here sends nothing. It copies a short confirmation you can paste into an email.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Pick an option</h3><p>Use Option 1, Option 2, or your custom plan.</p></div>
+      <div class="step"><b>02</b><h3>Send the questionnaire</h3><p>We review it for length, screener logic and feasibility within 1 business day.</p></div>
+      <div class="step"><b>03</b><h3>Soft launch</h3><p>10% of sample, then a joint data check before full launch.</p></div>
+      <div class="step"><b>04</b><h3>Field and deliver</h3><p>Daily progress updates, then data with a removal log.</p></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="button" id="approve">Copy approval for the current plan</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>About this sample</h3>
+      <p>Built by Jeremy Strawn-Carreno to show how a scoped, interactive proposal can replace a static PDF quote: live pricing, honest feasibility, the screener reasoning and the risks, all in one place. Harbor &amp; Pine Insights and Kestrel Field Co. are invented. So is every price, panel count and incidence figure.</p>
+    </div>
+    <div>
+      <h3>Version history</h3>
+      <ul>
+        <li>v2: added Mexico and Canada, Spanish for US hourly and gig workers</li>
+        <li>v1: US only, three audiences</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt2=n=>'$'+n.toFixed(2);
+
+// All figures below are fictional.
+const AUD={a:{name:'Hourly frontline workers',ir:45},b:{name:'Gig workers',ir:20},c:{name:'Small-business owners',ir:12}};
+const MARKETS=[
+  {id:'us',name:'United States',lang:'English, Spanish',rows:{a:{max:600,cpi:6.5},b:{max:420,cpi:11},c:{max:260,cpi:38}}},
+  {id:'ca',name:'Canada',lang:'English, French',partner:true,rows:{a:{max:220,cpi:9},b:{max:130,cpi:16},c:{max:85,cpi:52}}},
+  {id:'mx',name:'Mexico',lang:'Spanish',rows:{a:{max:260,cpi:7.5},b:{max:160,cpi:13},c:{max:110,cpi:44}}}
+];
+const OPTIONS={
+  rec:{us:{a:200,b:150,c:100},ca:{a:75,b:50,c:40},mx:{a:100,b:60,c:50}},
+  lean:{us:{a:200,b:150,c:100},ca:{a:0,b:0,c:0},mx:{a:0,b:0,c:0}}
+};
+const LOI={10:0.88,15:1,20:1.22};
+const IR=[{f:1,cap:1,ir:1,label:'as assumed'},{f:1.15,cap:0.8,ir:0.75,label:'about 25% lower incidence'},{f:1.35,cap:0.6,ir:0.5,label:'about 50% lower incidence'}];
+const FEES={prog:1800,trEs:650,trFr:650};
+
+let state={opt:'rec',loi:15,ir:0,n:JSON.parse(JSON.stringify(OPTIONS.rec))};
+
+function maxFor(m,k){return Math.floor(m.rows[k].max*IR[state.ir].cap);}
+function cpiFor(m,k){return Math.round(m.rows[k].cpi*LOI[state.loi]*IR[state.ir].f*100)/100;}
+function riskOf(n,max){if(!n)return 'none';const r=n/max;return r<=0.6?'low':r<=0.85?'med':'high';}
+const RLBL={none:'Not in plan',low:'Low',med:'Medium',high:'High'};
+
+function calc(){
+  let lines=[],N=0,sub=0,mk=new Set(),worst='none',over=[];
+  const order=['none','low','med','high'];
+  MARKETS.forEach(m=>Object.keys(AUD).forEach(k=>{
+    const n=state.n[m.id][k],max=maxFor(m,k),cpi=cpiFor(m,k),risk=n>max?'high':riskOf(n,max);
+    if(n>max)over.push(m.name+' · '+AUD[k].name);
+    if(n>0)mk.add(m.id);
+    N+=n;sub+=n*cpi;
+    if(order.indexOf(risk)>order.indexOf(worst))worst=risk;
+    lines.push({m,k,n,max,cpi,risk,total:n*cpi});
+  }));
+  const fees=[];
+  if($('svc-prog').checked&&N)fees.push(['Programming and hosting',FEES.prog]);
+  if($('svc-tr').checked&&N){
+    const needEs=(mk.has('mx')||($('lang-us-es').checked&&mk.has('us')));
+    if(needEs)fees.push(['Spanish translation and native review',FEES.trEs]);
+    if(mk.has('ca'))fees.push(['French translation (Quebec)',FEES.trFr]);
+  }
+  const feeTotal=fees.reduce((s,f)=>s+f[1],0);
+  // Field days: driven by the hardest cell and screener tightness.
+  let maxRatio=0;lines.forEach(l=>{if(l.n)maxRatio=Math.max(maxRatio,l.n/l.max);});
+  let field=N?Math.ceil(6+maxRatio*6+state.ir*2+(mk.has('ca')?1:0)):0;
+  return {lines,N,sub,mk,worst,over,fees,feeTotal,total:sub+feeTotal,field};
+}
+
+function render(){
+  const c=calc();
+  // rows
+  const tb=$('rows');let html='';
+  MARKETS.forEach(m=>{
+    html+=`<tr class="group"><td colspan="6">${m.name} · ${m.lang}${m.partner?' <span class="tag">Partner sample may be added</span>':''}</td></tr>`;
+    Object.keys(AUD).forEach(k=>{
+      const l=c.lines.find(x=>x.m===m&&x.k===k);
+      html+=`<tr class="${l.n?'':'zero'}">
+        <td><span class="aud">${AUD[k].name}<small>Assumed incidence ${Math.round(AUD[k].ir*IR[state.ir].ir)}%</small></span></td>
+        <td class="num">${l.max}</td>
+        <td class="num">${fmt2(l.cpi)}</td>
+        <td><span class="stepper"><button type="button" data-step="-10" data-m="${m.id}" data-k="${k}" aria-label="Decrease ${m.name} ${AUD[k].name} by 10">−</button><input type="number" min="0" inputmode="numeric" value="${l.n}" data-m="${m.id}" data-k="${k}" aria-label="${m.name} ${AUD[k].name} completes"><button type="button" data-step="10" data-m="${m.id}" data-k="${k}" aria-label="Increase ${m.name} ${AUD[k].name} by 10">+</button></span><button type="button" class="maxbtn" data-max="1" data-m="${m.id}" data-k="${k}">Max</button></td>
+        <td><span class="badge ${l.risk}">${l.n>l.max?'Over max':RLBL[l.risk]}</span></td>
+        <td class="num">${l.n?fmt(l.total):'–'}</td></tr>`;
+    });
+  });
+  tb.innerHTML=html;
+
+  // totals and facts
+  $('t-n').textContent=c.N.toLocaleString('en-US');
+  $('t-mk').textContent=c.mk.size;
+  $('t-cpi').textContent=c.N?fmt2(c.sub/c.N):'$0';
+  $('t-total').textContent=fmt(c.total);
+  $('f-n').textContent=c.N.toLocaleString('en-US');
+  $('f-mk').textContent=c.mk.size;
+  $('f-loi').textContent=state.loi+' min · mobile';
+  $('f-days').textContent=c.N?c.field+' to '+(c.field+2)+' business days':'–';
+  $('f-risk').textContent=RLBL[c.worst]==='Not in plan'?'–':RLBL[c.worst];
+
+  // fees
+  let fh=`<div class="row"><span>Sample (${c.N.toLocaleString('en-US')} completes)</span><span>${fmt(c.sub)}</span></div>`;
+  c.fees.forEach(f=>fh+=`<div class="row"><span>${f[0]}</span><span>${fmt(f[1])}</span></div>`);
+  fh+=`<div class="row"><span>Estimated total</span><span>${fmt(c.total)}</span></div>`;
+  $('fees').innerHTML=fh;
+
+  // levers
+  const hardest=c.lines.filter(l=>l.n).sort((a,b)=>b.cpi-a.cpi)[0];
+  const lv=[];
+  lv.push(`Survey length: ${state.loi} minutes is ${state.loi===15?'the base price':(LOI[state.loi]<1?Math.round((1-LOI[state.loi])*100)+'% below':Math.round((LOI[state.loi]-1)*100)+'% above')} the 15-minute base.`);
+  lv.push(`Screener: ${IR[state.ir].label}${state.ir?', adding '+Math.round((IR[state.ir].f-1)*100)+'% to CPI and cutting max feasible':''}.`);
+  if(hardest)lv.push(`Your most expensive cell is ${AUD[hardest.k].name.toLowerCase()} in ${hardest.m.name}, at ${fmt2(hardest.cpi)} per complete.${hardest.k==='c'?' Owners drive most of the cost, so trimming them saves the most.':''}`);
+  if(!$('lang-us-es').checked&&c.mk.has('us'))lv.push('No Spanish in the US: cheaper by one translation, but you miss Spanish-dominant hourly and gig workers.');
+  $('levers').innerHTML=lv.map(x=>`<li>${x}</li>`).join('');
+
+  // warnings
+  const w=$('warn');
+  if(c.over.length){w.textContent='Over max feasible: '+c.over.join(', ')+'. We would need partner sample or a longer field window for these. Lower the count or ask us to check.';w.classList.add('show');}
+  else w.classList.remove('show');
+
+  // tabs
+  document.querySelectorAll('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opt===state.opt)));
+  document.querySelectorAll('[data-loi]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.loi===state.loi)));
+  document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ir===state.ir)));
+
+  renderTimeline(c);
+}
+
+function renderTimeline(c){
+  const el=$('tl');
+  if(!c.N){el.innerHTML='<p style="margin:0;color:var(--ink-2)">Add completes above to see the timeline.</p>';return;}
+  const prog=$('svc-prog').checked?3:0,tr=$('svc-tr').checked&&(c.mk.has('mx')||c.mk.has('ca')||$('lang-us-es').checked)?2:0;
+  const phases=[];let t=0;
+  if(tr){phases.push(['Translation',t,tr,'soft']);}
+  if(prog){phases.push(['Programming and testing',t,prog,'']);t+=prog;} else t+=0;
+  t=Math.max(t,tr);
+  phases.push(['Soft launch and check',t,2,'soft']);t+=2;
+  phases.push(['Full field',t,c.field,'']);t+=c.field;
+  phases.push(['Data and removal log',t,2,'data']);t+=2;
+  const total=t;
+  let h='';
+  phases.forEach(p=>{
+    h+=`<div class="tl-row"><span class="l">${p[0]}</span><div class="track"><div class="bar ${p[3]}" style="left:${p[1]/total*100}%;width:${p[2]/total*100}%"></div></div><span class="d">Day ${p[1]+1} to ${p[1]+p[2]}</span></div>`;
+  });
+  h+=`<div class="tl-scale"><span></span><div class="s"><span>Day 1</span><span>Day ${Math.round(total/2)}</span><span>Day ${total}</span></div><span></span></div>`;
+  h+=`<p class="hint" style="margin-top:12px">About ${total} business days end to end. Translation runs alongside programming.</p>`;
+  el.innerHTML=h;
+}
+
+function setN(m,k,v){
+  v=Math.max(0,Math.min(5000,Math.round(Number(v)||0)));
+  state.n[m][k]=v;state.opt='custom';render();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.opt){state.opt=t.dataset.opt;if(OPTIONS[state.opt])state.n=JSON.parse(JSON.stringify(OPTIONS[state.opt]));render();}
+  else if(t.dataset.loi){state.loi=+t.dataset.loi;render();}
+  else if(t.dataset.ir!==undefined){state.ir=+t.dataset.ir;render();}
+  else if(t.dataset.step){const m=t.dataset.m,k=t.dataset.k;setN(m,k,state.n[m][k]+Number(t.dataset.step));}
+  else if(t.dataset.max){const m=MARKETS.find(x=>x.id===t.dataset.m);setN(m.id,t.dataset.k,maxFor(m,t.dataset.k));}
+});
+$('rows').addEventListener('change',e=>{const i=e.target.closest('input');if(i)setN(i.dataset.m,i.dataset.k,i.value);});
+['svc-prog','svc-tr','lang-us-es'].forEach(id=>$(id).addEventListener('change',render));
+
+function say(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('show'),2600);}
+function summary(){
+  const c=calc();const out=['Paycheck to Plan: estimate (fictional sample)','Option: '+(state.opt==='rec'?'Option 1, Recommended':state.opt==='lean'?'Option 2, US only':'Custom'),'Survey length: '+state.loi+' min · Screener: '+IR[state.ir].label,''];
+  c.lines.filter(l=>l.n).forEach(l=>out.push(`${l.m.name} · ${AUD[l.k].name}: n=${l.n} at ${fmt2(l.cpi)} = ${fmt(l.total)} (${l.n>l.max?'over max':RLBL[l.risk]+' risk'})`));
+  out.push('');c.fees.forEach(f=>out.push(f[0]+': '+fmt(f[1])));
+  out.push('Total completes: '+c.N,'Estimated total: '+fmt(c.total)+' USD','Estimated field time: '+(c.N?c.field+' to '+(c.field+2)+' business days':'n/a'));
+  return out.join('\n');
+}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);say(msg);return true;}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();say(ok?msg:'Copy is unavailable here. Use Download CSV.');return ok;}}
+$('copy').addEventListener('click',()=>copyText(summary(),'Estimate copied.'));
+$('approve').addEventListener('click',async()=>{
+  const ok=await copyText('Hi,\n\nWe\'d like to go ahead with the plan below. Questionnaire to follow.\n\n'+summary()+'\n\nThanks,','Approval text copied. Paste it into an email.');
+  if(ok)$('status').textContent='Copied. Nothing was sent.';
+});
+$('csv').addEventListener('click',()=>{
+  const c=calc();const rows=[['Market','Audience','Your n','Max feasible','CPI','Line total','Feasibility']];
+  c.lines.forEach(l=>rows.push([l.m.name,AUD[l.k].name,l.n,l.max,l.cpi.toFixed(2),Math.round(l.total),l.n>l.max?'Over max':RLBL[l.risk]]));
+  c.fees.forEach(f=>rows.push([f[0],'','','','',f[1],'']));
+  rows.push(['Total','',c.N,'','',Math.round(c.total),'']);
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='paycheck-to-plan-estimate-sample.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);say('CSV downloaded.');
+});
+$('print').addEventListener('click',()=>window.print());
+$('reset').addEventListener('click',()=>{state={opt:'rec',loi:15,ir:0,n:JSON.parse(JSON.stringify(OPTIONS.rec))};$('svc-prog').checked=true;$('svc-tr').checked=true;$('lang-us-es').checked=true;render();say('Back to Option 1.');});
+
+render();
+})();
+</script>
+</body>
+</html>
