@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference Compass (demo) | Jeremy Strawn-Carreno</title>
+<meta name="description" content="Demo of an attendee matching tool for an industry conference. Runs in the browser on a fictional attendee directory.">
+<style>
+:root{--ink:#0d1117;--paper:#faf9f7;--warm:#f4f1ec;--accent:#c05e3c;--accent-soft:#f0d9cf;--muted:#6b6560;--border:#e2dfd9;--ok:#2d7a3a;--ok-bg:#eef6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{background:var(--warm);border-bottom:1px solid var(--border);font-size:13px;text-align:center;padding:8px 14px;color:#5b3a2a}
+.wrap{max-width:560px;margin:0 auto;padding:32px 20px 64px}
+.head{text-align:center;margin-bottom:34px}
+.logo{font-family:Georgia,serif;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);font-size:15px;max-width:400px;margin:0 auto}
+.sec{margin-bottom:28px}
+.label{display:block;font-family:Georgia,serif;font-size:17px;margin-bottom:12px}
+.hint{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role,.chip{background:#fff;border:1.5px solid var(--border);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.role{padding:14px;border-radius:10px}
+.role b{display:block;font-size:14px;font-weight:600}
+.role span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.role[aria-pressed="true"],.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.role:hover,.chip:hover{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:20px;font-size:13px}
+textarea{width:100%;min-height:96px;padding:13px 15px;font:inherit;font-size:15px;border:1.5px solid var(--border);border-radius:10px;background:#fff;resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.go{width:100%;padding:15px;font:inherit;font-size:16px;font-weight:600;color:#fff;background:var(--ink);border:0;border-radius:10px;cursor:pointer}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.note{text-align:center;font-size:12px;color:#8b8680;margin-top:18px}
+.results{margin-top:30px}
+.results h2{font-family:Georgia,serif;font-size:22px;margin-bottom:4px}
+.results .why{color:var(--muted);font-size:14px;margin-bottom:14px}
+.match{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.match .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.match h3{font-size:17px}
+.score{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:3px 9px;border-radius:20px}
+.match .who{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.match ul{padding-left:18px;font-size:14px}
+.match li{margin:3px 0}
+.opener{margin-top:10px;font-size:13.5px;background:var(--warm);padding:9px 12px;border-radius:8px}
+.opener b{font-weight:600}
+.about{margin-top:38px;border-top:1px solid var(--border);padding-top:20px;font-size:14px;color:var(--muted)}
+.about h3{color:var(--ink);font-size:15px;margin-bottom:6px}
+.about p{margin-bottom:10px}
+@media(max-width:560px){.roles{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="bar" role="note"><b>Demo.</b> Every attendee below is fictional. Nothing you type leaves your browser.</div>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">Conference Compass</div>
+    <h1>Find the 3 people you should meet</h1>
+    <p class="sub">Tell it who you are and what you're after. It ranks a fictional directory of 30 attendees and explains each match.</p>
+  </div>
+
+  <div class="sec">
+    <span class="label" id="role-l">What best describes your role?</span>
+    <div class="roles" role="group" aria-labelledby="role-l" id="roles"></div>
+  </div>
+
+  <div class="sec">
+    <span class="label" id="int-l">I'm interested in... <span class="hint">(select all that apply)</span></span>
+    <div class="chips" role="group" aria-labelledby="int-l" id="chips"></div>
+  </div>
+
+  <div class="sec">
+    <label class="label" for="q">What are you looking for at the conference? <span class="hint">(specific beats general)</span></label>
+    <textarea id="q" placeholder="E.g., 'B2B panel partners with healthcare experience' or 'people building AI fraud detection for surveys'"></textarea>
+  </div>
+
+  <button class="go" id="go" disabled>Find my matches</button>
+  <p class="note">Pick a role and type at least 10 characters.</p>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <div class="about">
+    <h3>About this demo</h3>
+    <p>The original version ran at an industry conference with 285 real attendees. Attendees entered what they were looking for, an n8n workflow scored them against the attendee directory with an AI model, and each person got their top three matches by email with the reasons why.</p>
+    <p>This version keeps the idea and drops the private parts: a fictional directory, simple rule-based scoring in your browser, no email, no AI calls and no stored data.</p>
+    <p>Built by Jeremy Strawn-Carreno · <a href="/">More research ops tools</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ROLES=[
+  {id:'buyer',label:'I buy sample for research',sub:'Brand, agency or insights team'},
+  {id:'vendor',label:'I sell sample or research services',sub:'Panel, marketplace or recruitment'},
+  {id:'tech',label:'I sell research technology',sub:'Platform, SaaS or tools'},
+  {id:'consultant',label:'I advise research companies',sub:'Consultant, advisor or investor'}
+];
+const INTERESTS=[
+  ['b2b','B2B / Hard-to-reach'],['healthcare','Healthcare / HCP'],['consumer','Consumer / Retail'],['qual','Qual / Facilities'],
+  ['programmatic','Programmatic sample'],['quality','Data quality / Fraud'],['incentives','Incentives / Rewards'],['ai','AI / Automation'],['intl','International / Multi-market']
+];
+// Who each role usually wants to meet
+const WANTS={buyer:{vendor:3,tech:2,consultant:1,buyer:1},vendor:{buyer:3,tech:2,consultant:1,vendor:1},tech:{buyer:3,vendor:2,consultant:1,tech:0},consultant:{tech:2,vendor:2,buyer:2,consultant:1}};
+
+// Fictional attendees. Names and companies are invented.
+const PEOPLE=[
+ ['Dana Whitfield','Director of Consumer Insights','Larchmont Home Goods','buyer',['consumer','quality','ai'],'Moving tracker studies to a new supplier and wants better fraud controls'],
+ ['Marcus Oyelaran','VP, Research Operations','Fernhill Strategy Group','buyer',['b2b','quality','programmatic'],'Consolidating sample vendors for B2B tech studies'],
+ ['Priya Raman','Senior Research Manager','Copperline Health','buyer',['healthcare','qual','incentives'],'Hard-to-reach specialists for qual, needs honoraria guidance'],
+ ['Elena Sauceda','Insights Lead, LatAm','Mesa Verde Beverages','buyer',['consumer','intl','qual'],'Multi-market Spanish and Portuguese consumer work'],
+ ['Tom Becker','Research Director','Bluefin Market Advisors','buyer',['b2b','incentives','qual'],'C-suite interviews for diligence projects on short timelines'],
+ ['Aisha Grant','Head of Research Ops','Northgate Software','buyer',['ai','b2b','programmatic'],'Self-serve research tooling for product teams'],
+ ['Kenji Morita','Quant Analyst','Saltmarsh Research','buyer',['programmatic','quality','consumer'],'Programmatic consumer sample with clean data'],
+ ['Rosa Delgado','VP Client Services','Tideline Insights Agency','buyer',['healthcare','b2b','intl'],'Partners for multi-country HCP studies'],
+ ['Ben Ashford','Partner','Ridgeway Panels','vendor',['b2b','quality','programmatic'],'Verified B2B panel with job-title validation'],
+ ['Lucia Fernandes','Head of Healthcare Sample','Meridale Health Panel','vendor',['healthcare','intl','quality'],'License-verified physician panel in 20 markets'],
+ ['Owen Clarke','Director, Partnerships','Quickfield Exchange','vendor',['programmatic','consumer','ai'],'API-first consumer sample marketplace'],
+ ['Hana Kowalski','Recruitment Manager','Oakstead Recruiting','vendor',['qual','b2b','incentives'],'Custom recruits for IDIs and focus groups'],
+ ['Diego Ibarra','Managing Director','Sierra Norte Field','vendor',['intl','consumer','qual'],'Fieldwork across Mexico and Latin America'],
+ ['Grace Lindholm','Sales Director','Brightwater Panels','vendor',['consumer','incentives','quality'],'Gen pop panel with strong incentive and engagement program'],
+ ['Sam Achebe','Account Director','Harbor Recruit Co.','vendor',['b2b','healthcare','qual'],'Hard-to-reach professionals by phone and LinkedIn'],
+ ['Mei Tanaka','Founder','Pinecrest Expert Network','vendor',['b2b','incentives','intl'],'Expert calls and B2B surveys for investors'],
+ ['Nora Fitzgerald','CEO','Sentinel Survey Shield','tech',['quality','ai','programmatic'],'AI fraud detection that plugs into any survey platform'],
+ ['Raj Malhotra','Product Lead','Loomwork Analytics','tech',['ai','qual','consumer'],'AI-moderated interviews and auto-coding of open-ends'],
+ ['Chloe Martin','VP Sales','Northstar Survey Cloud','tech',['programmatic','ai','b2b'],'Survey platform with built-in sample sourcing'],
+ ['Victor Hale','Co-founder','Tally Rewards','tech',['incentives','consumer','intl'],'Global incentive payouts and gift-card fulfillment'],
+ ['Imani Brooks','Solutions Engineer','Quorum Dashboards','tech',['ai','b2b','quality'],'Live dashboards and data-quality reporting for trackers'],
+ ['Leo Navarro','Head of Growth','Fieldnote Qual','tech',['qual','healthcare','ai'],'Video qual platform with HCP-compliant recording'],
+ ['Fatima Zahid','Director, Platform','Verity ID','tech',['quality','b2b','healthcare'],'Identity and credential verification for respondents'],
+ ['Andrew Cole','Principal','Cole Research Advisory','consultant',['b2b','programmatic','quality'],'Helps agencies pick and manage sample vendors'],
+ ['Sofia Petrov','Advisor','Lantern Ventures','consultant',['ai','programmatic','quality'],'Invests in research tech, especially AI and data quality'],
+ ['James Okafor','Consultant','Okafor & Lowe','consultant',['healthcare','qual','incentives'],'Healthcare research compliance and honoraria policy'],
+ ['Hannah Reyes','Fractional COO','Independent','consultant',['ai','b2b','intl'],'Builds ops and automation for small research firms'],
+ ['Will Thornton','Research Methodologist','Thornton Methods','consultant',['quality','consumer','b2b'],'Questionnaire and sampling design reviews'],
+ ['Zoe Abernathy','Insights Manager','Kestrel Outdoor Co.','buyer',['consumer','incentives','ai'],'Lean team that needs faster, cheaper consumer studies'],
+ ['Carlos Mendez','Director, Field Operations','Alto Grande Research','vendor',['intl','healthcare','qual'],'Spanish-language field and HCP recruiting in the US and Mexico']
+].map(p=>({name:p[0],title:p[1],company:p[2],role:p[3],ints:p[4],about:p[5]}));
+
+const STOP=new Set('a an and the for to of in on with at by from or is are be i im i\'m we my our looking want need meet people who that this it as about into more than any some'.split(' '));
+const words=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!STOP.has(w));
+const label=id=>INTERESTS.find(x=>x[0]===id)[1];
+
+let role='',ints=new Set();
+$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="role" data-role="${r.id}" aria-pressed="false"><b>${r.label}</b><span>${r.sub}</span></button>`).join('');
+$('chips').innerHTML=INTERESTS.map(i=>`<button type="button" class="chip" data-int="${i[0]}" aria-pressed="false">${i[1]}</button>`).join('');
+function ok(){return role&&$('q').value.trim().length>=10;}
+function sync(){
+  document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===role)));
+  document.querySelectorAll('[data-int]').forEach(b=>b.setAttribute('aria-pressed',String(ints.has(b.dataset.int))));
+  $('go').disabled=!ok();
+}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){role=b.dataset.role;sync();}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(b){const k=b.dataset.int;ints.has(k)?ints.delete(k):ints.add(k);sync();}});
+$('q').addEventListener('input',sync);
+
+function score(p,qw){
+  const reasons=[];let s=0;
+  const fit=WANTS[role][p.role]||0;s+=fit*10;
+  if(fit>=3)reasons.push(p.role==='buyer'?'They buy research, so they may need what you offer':p.role==='vendor'?'They supply sample, which you buy':'They build tools buyers like you use');
+  else if(fit===2)reasons.push(p.role==='tech'?'They build research technology that fits your work':p.role==='vendor'?'They supply sample that can pair with your work':'They advise or buy in your space');
+  const shared=[...ints].filter(i=>p.ints.includes(i));s+=shared.length*8;
+  if(shared.length)reasons.push('Shared interests: '+shared.map(label).join(', '));
+  const pw=new Set(words(p.about+' '+p.title+' '+p.ints.map(label).join(' ')));
+  const hit=[...new Set(qw.filter(w=>pw.has(w)||[...pw].some(x=>x.length>4&&(x.startsWith(w)||w.startsWith(x)))))];
+  s+=hit.length*6;
+  if(hit.length)reasons.push('Matches your ask on: '+hit.slice(0,4).join(', '));
+  return {p,s,reasons};
+}
+function opener(p,qw){
+  const topic=p.about.charAt(0).toLowerCase()+p.about.slice(1);
+  return `Hi ${p.name.split(' ')[0]}, I saw you're focused on ${topic}. I'm ${role==='buyer'?'working on':'working with clients on'} something close to that and would love 10 minutes at the conference.`;
+}
+$('go').addEventListener('click',()=>{
+  if(!ok())return;
+  const qw=words($('q').value);
+  const ranked=PEOPLE.map(p=>score(p,qw)).sort((a,b)=>b.s-a.s).slice(0,3);
+  const max=ranked[0]?.s||1;
+  $('results').innerHTML=`<h2>Your top 3</h2><p class="why">Ranked on role fit, shared interests and words from your ask. In the live version an AI model wrote these reasons.</p>`+
+   ranked.map((r,i)=>`<div class="match"><div class="top"><h3>${i+1}. ${esc(r.p.name)}</h3><span class="score">${Math.round(r.s/max*100)}% match</span></div>
+   <div class="who">${esc(r.p.title)} · ${esc(r.p.company)}</div>
+   <ul>${(r.reasons.length?r.reasons:['A good general fit for your role']).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${esc(r.p.about)}</li></ul>
+   <div class="opener"><b>Opener:</b> ${esc(opener(r.p,qw))}</div></div>`).join('');
+  $('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+sync();
+})();
+</script>
+</body>
+</html>
