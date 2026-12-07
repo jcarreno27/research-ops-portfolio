@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research ops tools | Jeremy Strawn-Carreno</title>
-<meta name="description" content="Tools Jeremy Strawn-Carreno built for research teams: a survey wording review, an interactive sample proposal and an open-source kit of AI agents for buying sample.">
+<meta name="description" content="Working tools Jeremy Strawn-Carreno built for research teams: survey wording review, a B2B incentive estimator, a live client proposal hub, a conference matching tool and an open-source kit of AI agents for buying sample.">
 <style>
 :root{--ink:#14232b;--ink-2:#55656d;--line:#dbe2e5;--soft:#f4f7f6;--deep:#0f3b3a;--accent:#1d7a6e;--accent-2:#e2f1ee}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
 header{background:var(--soft);border-bottom:1px solid var(--line)}
 header .wrap{padding:56px 0 44px}
 .eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 14px}
-.lede{font-size:18px;color:var(--ink-2);max-width:680px;margin:0}
+.lede{font-size:18px;color:var(--ink-2);max-width:700px;margin:0}
 main .wrap{padding:44px 0 24px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(max-width:860px){.cards{grid-template-columns:1fr}}
@@ -25,8 +25,11 @@ main .wrap{padding:44px 0 24px}
 .kind{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.8px;text-transform:uppercase}
 .card h2{font-size:21px;margin:6px 0 8px;letter-spacing:-.3px}
 .card p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px}
+.card h3{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink);margin:4px 0 6px}
 .card ul{margin:0 0 16px;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
-.card li{margin:3px 0}
+.card li{margin:4px 0}
+.card li b{color:var(--ink);font-weight:600}
+.real{font-size:13.5px;background:var(--accent-2);color:var(--deep);border-radius:8px;padding:9px 12px;margin:0 0 16px}
 .go{margin-top:auto;font-weight:700;font-size:15px;color:var(--accent)}
 .why{margin-top:34px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media(max-width:760px){.why{grid-template-columns:1fr}}
@@ -40,51 +43,93 @@ footer{padding:28px 0 44px;color:var(--ink-2);font-size:14px}
   <div class="wrap">
     <p class="eyebrow">Jeremy Strawn-Carreno · Research operations and enablement</p>
     <h1>Tools I've built to make research easier to buy, check and run</h1>
-    <p class="lede">I started in full-service research and spent 14 years on the supply side of market research. These are working tools, built for the people who scope, field and review studies.</p>
+    <p class="lede">I started in full-service research and spent 14 years on the supply side of market research. These are working tools I built and used, for the people who scope, field and review studies.</p>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="cards">
-      <a class="card" href="/read-it-out-loud/">
-        <span class="kind">Survey QA</span>
-        <h2>Read It Out Loud</h2>
-        <p>A pre-field wording review. Paste or import a questionnaire, listen to each question and hand back notes.</p>
-        <ul><li>Flags long, formal, leading or double-barreled wording</li><li>Keeps programming notes out of speech</li><li>Runs in your browser, with no uploads or tracking</li></ul>
-        <span class="go">Open the tool →</span>
-      </a>
+
       <a class="card" href="/sample-proposal/">
-        <span class="kind">Scoping and pricing</span>
-        <h2>Interactive sample proposal</h2>
-        <p>A fictional three-market, three-audience study, scoped as a live proposal instead of a static PDF quote.</p>
-        <ul><li>Live pricing, feasibility risk and timeline</li><li>Screener draft with the reason for each question</li><li>Assumptions, risks and an approval step</li></ul>
-        <span class="go">Open the proposal →</span>
+        <span class="kind">Client hub · scoping and pricing</span>
+        <h2>Live client proposal</h2>
+        <p>One link per client that replaces the PDF quote, the attachment chain and the "can you resend that?" email.</p>
+        <h3>Why it works</h3>
+        <ul>
+          <li><b>One place for everything.</b> Pricing, scope, screener, timeline, panel books, quality docs and collateral live on the client's page.</li>
+          <li><b>Always current.</b> I update it after every call. "We'll drop it in your link" replaces another round of attachments, and the version history shows what changed.</li>
+          <li><b>The client can build the estimate.</b> They change counts, survey length or screener tightness and see price, feasibility risk and field time update live.</li>
+          <li><b>Easy to share inside their company.</b> A champion forwards one link to their team, copies the estimate, exports CSV for procurement or prints a PDF.</li>
+          <li><b>Honest by design.</b> Assumptions, risks and "if we can do 60 of 100, we'll say 60" are on the page, not buried in a follow-up.</li>
+        </ul>
+        <p class="real">The real versions are live pages for real prospects. This one uses a fictional client and invented figures.</p>
+        <span class="go">Open the sample →</span>
       </a>
+
+      <a class="card" href="/conference-compass/">
+        <span class="kind">Matching, automation and lead generation</span>
+        <h2>Conference Compass</h2>
+        <p>Finds the three attendees you should meet at a conference and tells you why.</p>
+        <h3>Why it works</h3>
+        <ul>
+          <li><b>A reason to talk before the event.</b> Attendees could get their matches before the show, so they arrived with people to look for.</li>
+          <li><b>Built-in lead generation.</b> Every request came with a name, company, role and exactly what they were looking for at the show.</li>
+          <li><b>Fast.</b> Matches with specific reasons landed by email in under a minute.</li>
+          <li><b>Pre-event and on-site.</b> An on-site kiosk mode cleared the form between people at the event.</li>
+          <li><b>Real automation.</b> The live version ran on n8n and an AI model, scoring 285 attendee profiles per request.</li>
+        </ul>
+        <p class="real">This demo runs in your browser on a fictional directory, with no email and no stored data.</p>
+        <span class="go">Try the demo →</span>
+      </a>
+
       <a class="card" href="/incentive-estimator/">
         <span class="kind">Participant incentives</span>
         <h2>B2B Sample Incentive Estimator</h2>
         <p>Estimates a fair incentive for B2B survey respondents, built from what their time is worth, not vendor margin.</p>
-        <ul><li>Seniority, industry, company size, survey length and sourcing method</li><li>Standard, compressed and premium tiers with a cost breakdown</li><li>Flags low-incidence audiences and incentives likely to underperform</li></ul>
+        <h3>Why it works</h3>
+        <ul>
+          <li><b>A number you can defend.</b> Seniority, industry, company size, survey length and sourcing method all feed the estimate, with a breakdown.</li>
+          <li><b>Three tiers.</b> Standard, compressed and premium, so the incentive matches the timeline and how hard the audience is.</li>
+          <li><b>Catches problems early.</b> Flags low-incidence audiences and incentives likely to underperform before you field.</li>
+          <li><b>Clears up quotes.</b> It separates the incentive from the CPI, so buyers see what the respondent actually gets.</li>
+          <li><b>Built to learn.</b> The original collected anonymous "too low, about right, too high" votes to calibrate the model.</li>
+        </ul>
         <span class="go">Open the estimator →</span>
       </a>
-      <a class="card" href="/conference-compass/">
-        <span class="kind">Matching and automation</span>
-        <h2>Conference Compass</h2>
-        <p>Finds the three attendees you should meet at a conference and says why. The original ran live on 285 attendees with an n8n and AI workflow.</p>
-        <ul><li>Ranks on role fit, shared interests and your own words</li><li>Gives the reasons for each match and an opening line</li><li>Demo uses a fictional directory and runs in your browser</li></ul>
-        <span class="go">Try the demo →</span>
+
+      <a class="card" href="/read-it-out-loud/">
+        <span class="kind">Survey QA</span>
+        <h2>Read It Out Loud</h2>
+        <p>A pre-field wording review. Paste or import a questionnaire, listen to each question and hand back notes.</p>
+        <h3>Why it works</h3>
+        <ul>
+          <li><b>Catches problems when they're cheap to fix.</b> Long, formal, leading or double-barreled wording gets flagged before fieldwork.</li>
+          <li><b>Anyone can run it.</b> It gives non-researchers a structured way to review a survey, with guardrails on what not to change.</li>
+          <li><b>Hands back a real review.</b> Copy it, download it or print it for the questionnaire owner.</li>
+          <li><b>Private by design.</b> Runs in your browser, imports Word files, and keeps programming notes out of the audio.</li>
+        </ul>
+        <span class="go">Open the tool →</span>
       </a>
+
       <a class="card" href="https://github.com/jcarreno27/sample-buyers-toolkit">
         <span class="kind">Open source · AI agents</span>
         <h2>Sample Buyer's Toolkit</h2>
-        <p>Seven AI agents that walk research buyers through sampling, from brief to fielding. Works in any LLM.</p>
-        <ul><li>Feasibility risk, bid comparison and screener review</li><li>Incentive advisor and in-field risk monitoring</li><li>Templates, a worked example and privacy guidance</li></ul>
+        <p>Seven AI agents that walk research buyers through buying sample, from brief to fielding.</p>
+        <h3>Why it works</h3>
+        <ul>
+          <li><b>No setup.</b> Plain prompts that run in Claude, ChatGPT, Gemini or any capable model, with Claude Code skill versions too.</li>
+          <li><b>One agent per stage.</b> Brief, feasibility, RFP, bid comparison, screener review, in-field risk and incentives, so a team can adopt one piece at a time.</li>
+          <li><b>Makes buyers harder to fool.</b> Built from 14 years on the supply side, including what to ask suppliers and where bids hide risk.</li>
+          <li><b>Honest guardrails.</b> No price predictions, no feasibility guarantees and no claims about specific suppliers.</li>
+          <li><b>Ready to use.</b> Templates, a full worked example and guides on privacy and procurement basics.</li>
+        </ul>
         <span class="go">View on GitHub →</span>
       </a>
+
     </div>
     <div class="why">
-      <div><h3>Why these exist</h3><p>Most research problems show up before fieldwork: a screener that lets the wrong people in, a quote nobody can compare, wording that reads fine and sounds wrong. Each tool catches one of those early.</p></div>
-      <div><h3>How they're built</h3><p>Plain HTML and prompts, built with Claude Code and deployed on Vercel. No accounts and no tracking. Anything shown as client work is fictional.</p></div>
+      <div><h3>Why these exist</h3><p>Most research problems show up before fieldwork: a screener that lets the wrong people in, a quote nobody can compare, an incentive that's too low, wording that reads fine and sounds wrong. Each tool catches one of those early.</p></div>
+      <div><h3>How they're built</h3><p>Plain HTML, React and prompts, built with Claude Code and n8n and deployed on Vercel. Anything shown as client work is fictional.</p></div>
     </div>
   </div>
 </main>

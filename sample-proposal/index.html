@@ -183,6 +183,22 @@ tr.zero td{color:#9aa6ab}
 .risk td{vertical-align:top;font-size:14.5px}
 .risk table{min-width:640px}
 
+
+/* Resources hub */
+.updated{display:flex;gap:14px;align-items:flex-start;background:var(--accent-2);border-radius:var(--radius);padding:14px 18px;margin-bottom:18px;font-size:14.5px}
+.updated b{color:var(--deep)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.res{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.res{grid-template-columns:1fr}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px}
+.doc .ty{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--accent)}
+.doc h3{margin:0;font-size:15.5px}
+.doc p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.doc .meta{font-size:12px;color:var(--ink-2)}
+.doc .new{display:inline-block;font-size:11px;font-weight:700;background:var(--warm-soft);color:var(--med);border-radius:20px;padding:1px 8px;margin-left:6px}
+.doc button,.doc .ph{margin-top:auto;align-self:flex-start}
+.doc .ph{font-size:12.5px;color:#8a979c;border:1px dashed var(--line);border-radius:6px;padding:6px 10px}
+
 /* Footer */
 footer{padding:36px 0 48px;color:var(--ink-2);font-size:13.5px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
@@ -218,7 +234,7 @@ footer ul{margin:0;padding-left:18px}
       <span>Kestrel Field Co.<small>Fictional supplier</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#estimate">Estimate</a><a href="#audience">Audience</a><a href="#screener">Screener</a><a href="#quality">Quality</a><a href="#timeline">Timeline</a><a href="#risks">Risks</a><a href="#next">Next steps</a>
+      <a href="#estimate">Estimate</a><a href="#audience">Audience</a><a href="#screener">Screener</a><a href="#quality">Quality</a><a href="#timeline">Timeline</a><a href="#risks">Risks</a><a href="#resources">Resources</a><a href="#next">Next steps</a>
     </nav>
   </div>
 </header>
@@ -469,6 +485,25 @@ footer ul{margin:0;padding-left:18px}
   </div>
 </section>
 
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Your resources</p><h2>Everything for this project, in one place</h2></div>
+      <p>Panel books, quality docs and anything we promise on a call go here, so nobody has to dig through email. When something new comes up, we'll drop it in your link.</p>
+    </div>
+    <div class="updated" role="note"><span aria-hidden="true">↻</span><div><b>Updated after our scoping call.</b> Added Mexico and Canada, Spanish for US hourly and gig workers, and a tighter gig-worker screener. The estimate above already reflects these changes.</div></div>
+    <div class="res">
+      <div class="doc"><span class="ty">CSV · ALWAYS CURRENT</span><h3>Your current estimate</h3><p>Exactly what's selected above, ready for procurement.</p><button class="btn" type="button" id="res-csv">Download CSV</button></div>
+      <div class="doc"><span class="ty">TXT</span><h3>Screener draft <span class="new">New</span></h3><p>Questions S1 to S4 with the reason for each and the terminate points.</p><span class="meta">Added after the scoping call</span><button class="btn" type="button" id="res-scr">Download screener</button></div>
+      <div class="doc"><span class="ty">PDF</span><h3>Panel book: US, Canada and Mexico</h3><p>Audience counts, profiling fields and recruitment sources.</p><span class="meta">Added with the first estimate</span><span class="ph">Sample file, not included in this demo</span></div>
+      <div class="doc"><span class="ty">PDF</span><h3>Data quality reference</h3><p>Every check before, during and after the survey, and what goes in the removal log.</p><span class="meta">Added with the first estimate</span><span class="ph">Sample file, not included in this demo</span></div>
+      <div class="doc"><span class="ty">PDF</span><h3>Case study: hourly worker tracker</h3><p>How a similar multi-market tracker was scoped and fielded.</p><span class="meta">Requested on the call</span><span class="ph">Sample file, not included in this demo</span></div>
+      <div class="doc"><span class="ty">LINK</span><h3>Bid request template</h3><p>What to send for the next study so you get a fast, real answer.</p><span class="meta">Added after the first call</span><span class="ph">Sample file, not included in this demo</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- NEXT -->
 <section id="next">
   <div class="wrap">
@@ -494,7 +529,7 @@ footer ul{margin:0;padding-left:18px}
   <div class="wrap cols">
     <div>
       <h3>About this sample</h3>
-      <p>Built by Jeremy Strawn-Carreno to show how a scoped, interactive proposal can replace a static PDF quote: live pricing, honest feasibility, the screener reasoning and the risks, all in one place. Harbor &amp; Pine Insights and Kestrel Field Co. are invented. So is every price, panel count and incidence figure.</p>
+      <p>Built by Jeremy Strawn-Carreno to show how one living client page can replace a static PDF quote and the attachment chain around it: live pricing, honest feasibility, the screener reasoning, the risks and a resource hub that gets updated after every call. Harbor &amp; Pine Insights and Kestrel Field Co. are invented. So is every price, panel count and incidence figure.</p>
     </div>
     <div>
       <h3>Version history</h3>
@@ -678,6 +713,18 @@ $('csv').addEventListener('click',()=>{
   rows.push(['Total','',c.N,'','',Math.round(c.total),'']);
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='paycheck-to-plan-estimate-sample.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);say('CSV downloaded.');
+});
+
+$('res-csv').addEventListener('click',()=>$('csv').click());
+$('res-scr').addEventListener('click',()=>{
+  const out=['Paycheck to Plan: suggested screener (fictional sample)',''];
+  document.querySelectorAll('#screener .q').forEach(q=>{
+    out.push(q.querySelector('.q-id').textContent+' | '+q.querySelector('.q-why').textContent);
+    out.push(q.querySelector('p').textContent);
+    q.querySelectorAll('li').forEach((li,i)=>out.push('  '+(i+1)+'. '+li.textContent+(li.classList.contains('term')?'  [TERMINATE]':'')));
+    out.push('');
+  });
+  const url=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='paycheck-to-plan-screener-sample.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);say('Screener downloaded.');
 });
 $('print').addEventListener('click',()=>window.print());
 $('reset').addEventListener('click',()=>{state={opt:'rec',loi:15,ir:0,n:JSON.parse(JSON.stringify(OPTIONS.rec))};$('svc-prog').checked=true;$('svc-tr').checked=true;$('lang-us-es').checked=true;render();say('Back to Option 1.');});
